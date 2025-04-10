@@ -156,3 +156,6 @@ def process_3d_model(solar_irradiance, timestamp):
     mtl_file = ContentFile(mtl_buffer.getvalue().encode(), name="updated.mtl")
 
     return obj_file, mtl_file
+
+
+
