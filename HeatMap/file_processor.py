@@ -27,7 +27,7 @@ def calculate_polygon_area(vertices):
         return 0
     x = vertices[:, 0]
     z = vertices[:, 2]
-    return 0.5 * np.abs(np.dot(x, np.roll(z, 1)) - np.dot(z, np.roll(x, 1)))
+    return 0.5 * np.abs(np.dot(x, np.roll(z, 1)) - np.dot(z, np.roll(x, 1))) #shoelace
 
 def calculate_cos_theta(latitude, longitude, time):
     timezone = pytz.timezone('Asia/Kolkata')
@@ -39,7 +39,7 @@ def calculate_cos_theta(latitude, longitude, time):
         + math.cos(math.radians(latitude)) * math.cos(math.radians(solar_declination))
         * math.cos(math.radians(solar_hour_angle))
     )
-    return max(0, cos_theta)
+    return max(0, cos_theta)  
 
 def update_mtl_file(output_buffer, colors):
     for i, color in enumerate(colors):
@@ -109,7 +109,7 @@ def calculate_dimensions(vertices, faces):
 
     average_width = np.mean(widths) if widths else 0
     average_length = np.mean(lengths) if lengths else 0
-    return average_width, average_length
+    return average_width, average_length          
 
 def process_3d_model(solar_irradiance, timestamp):
     # Define file paths
